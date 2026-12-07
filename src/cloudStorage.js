@@ -12,11 +12,12 @@ class CloudStorage {
   }
 
   headers(extra = {}) {
-    return {
-      apikey: this.key,
-      Authorization: `Bearer ${this.key}`,
-      ...extra
-    };
+    const base = { apikey: this.key, ...extra };
+    // Chaves legadas JWT (eyJ...) usam Authorization: Bearer; chaves novas sb_secret_ usam apenas apikey
+    if (!this.key.startsWith('sb_secret_')) {
+      base.Authorization = `Bearer ${this.key}`;
+    }
+    return base;
   }
 
   getPublicFileUrl(filename) {

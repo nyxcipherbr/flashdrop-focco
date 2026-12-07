@@ -270,7 +270,11 @@ const server = http.createServer(async (req, res) => {
 
       let remoteUrl = null;
       if (store.cloud.enabled) {
-        remoteUrl = await store.cloud.uploadImage(filename, buffer, mimeType);
+        try {
+          remoteUrl = await store.cloud.uploadImage(filename, buffer, mimeType);
+        } catch (cloudErr) {
+          console.error('[CloudStorage] Erro ao enviar foto para Supabase Storage:', cloudErr.message);
+        }
       }
 
       const photo = store.addPhoto({
