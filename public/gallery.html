@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashDrop Galeria — Natal dos Sonhos 2026 | FOCCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="nyx-header"></header>
+
+  <main class="container">
+    <section style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+      <div>
+        <span class="pill pill-live" style="margin-bottom:10px;"><span class="dot dot-pulse"></span> Atualização em Tempo Real</span>
+        <h1 id="gal-event-name" style="margin:0; font-size:clamp(1.6rem, 3vw, 2.3rem);">Galeria do Evento</h1>
+        <p id="gal-event-sub" style="margin:6px 0 0; color:var(--text-secondary);">Clique em qualquer foto para visualizar e fazer o download em alta resolução.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="gal-count" class="pill">0 fotos</span>
+        <a href="/capture" class="btn btn-primary btn-sm">+ Capturar Foto</a>
+      </div>
+    </section>
+
+    <section id="gal-empty" class="card" style="display:none; text-align:center; padding:48px 24px;">
+      <h2 class="card-title">Nenhuma foto publicada ainda</h2>
+      <p class="card-desc">Assim que a câmera profissional ou um celular registrar uma foto, ela aparecerá aqui automaticamente.</p>
+      <a href="/capture" class="btn btn-primary">Tirar Primeira Foto</a>
+    </section>
+
+    <section id="gal-grid" class="gallery-grid"></section>
+  </main>
+
+  <footer class="nyx-footer">
+    <strong>FlashDrop</strong> • <strong>FOCCO</strong> • Desenvolvido por <strong>NyxCipher Technology</strong>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

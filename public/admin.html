@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashDrop Admin — FOCCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="nyx-header"></header>
+
+  <main class="container">
+    <!-- Login PIN -->
+    <section id="admin-login" class="card" style="max-width:420px; margin:48px auto; text-align:center;">
+      <span class="pill pill-offline" style="margin-bottom:12px;">Acesso Restrito</span>
+      <h1 style="margin:0 0 8px; font-size:1.5rem;">Painel Admin</h1>
+      <p class="card-desc">Informe o PIN administrativo para gerenciar o evento.</p>
+      <form id="login-form" style="display:flex; flex-direction:column; gap:14px; text-align:left;">
+        <div class="field">
+          <label for="login-pin">PIN de Acesso</label>
+          <input id="login-pin" class="input" type="password" placeholder="Digite o PIN de acesso" required autocomplete="off">
+        </div>
+        <div id="login-error" style="display:none; color:#fda4af; font-size:0.85rem; font-weight:600;"></div>
+        <button type="submit" class="btn btn-primary btn-lg">Entrar no Painel</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="admin-app" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px;">
+        <div>
+          <h1 style="margin:0; font-size:1.7rem;">Painel <span class="gradient-text">Administrativo</span></h1>
+          <p id="admin-active-url-line" style="margin:4px 0 0; font-size:0.88rem; color:var(--text-secondary);"></p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <span class="pill pill-live" title="scrypt + Cookie HttpOnly + Rate Limit + Magic Bytes + CSP">Cibersegurança Ativa</span>
+          <span id="admin-storage-badge" class="pill pill-offline">Disco Local</span>
+          <span id="admin-mode-badge" class="pill pill-offline">Modo Offline</span>
+          <button id="btn-export-csv-top" class="btn btn-success btn-sm">Exportar WhatsApps (CSV)</button>
+          <button id="btn-logout" class="btn btn-ghost btn-sm">Sair</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de Fotos</div>
+          <div id="stat-total-photos" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Câmera Pro (Hot Folder)</div>
+          <div id="stat-hotfolder-photos" class="stat-value" style="color:var(--accent-cyan);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mobile / Webcam</div>
+          <div id="stat-capture-photos" class="stat-value" style="color:#c4b5fd;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">WhatsApps Únicos</div>
+          <div id="stat-unique-wa" class="stat-value" style="color:#34d399;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Downloads</div>
+          <div id="stat-downloads" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <!-- Abas -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-event">Evento &amp; Hot Folder</button>
+        <button class="tab-btn" data-tab="tab-network">Modo Online / Offline</button>
+        <button class="tab-btn" data-tab="tab-photos">Gestão de Fotos</button>
+        <button class="tab-btn" data-tab="tab-leads">WhatsApps &amp; CSV</button>
+      </div>
+
+      <!-- ABA 1: Evento & Hot Folder -->
+      <div id="tab-event" class="tab-panel active">
+        <form id="form-event" class="card" style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <h2 class="card-title">Configurações do Evento</h2>
+            <p class="card-desc">Personalize o título exibido na Tela Ao Vivo, Galeria e página de download.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfg-eventName">Nome do Evento</label>
+                <input id="cfg-eventName" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="cfg-eventSubtitle">Subtítulo / Slogan</label>
+                <input id="cfg-eventSubtitle" class="input" type="text">
+              </div>
+              <div class="field">
+                <label for="cfg-eventDate">Data do Evento</label>
+                <input id="cfg-eventDate" class="input" type="date">
+              </div>
+              <div class="field">
+                <label for="cfg-autoAdvance">Slideshow Ao Vivo (segundos, 0 = fixo na última)</label>
+                <input id="cfg-autoAdvance" class="input" type="number" min="0" max="300">
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle); padding-top:20px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <div>
+                <h2 class="card-title" style="margin:0;">Pasta Monitorada — Câmera Profissional (Hot Folder)</h2>
+                <p class="card-desc" style="margin:4px 0 0;">Configure o tether da DSLR/Mirrorless (Lightroom, Capture One, Canon/Sony/Nikon) para salvar nesta pasta.</p>
+              </div>
+              <span id="hf-status-pill" class="pill pill-live">Monitorando</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="cfg-hotFolderPath">Caminho da Pasta Monitorada</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <input id="cfg-hotFolderPath" class="input" type="text" style="flex:1; min-width:260px;">
+                  <button type="button" id="btn-scan-hf" class="btn">Escanear Agora</button>
+                </div>
+                <span id="hf-status-detail" class="field-hint"></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle); padding-top:20px;">
+            <h2 class="card-title">Captação de Leads &amp; Segurança</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfg-requireLead">Exigir Nome + WhatsApp antes do download</label>
+                <select id="cfg-requireLead" class="select">
+                  <option value="true">Sim (obrigatório — recomendado)</option>
+                  <option value="false">Não (download direto sem cadastro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-adminPin">Alterar PIN do Painel Admin (opcional, mín. 6 caracteres)</label>
+                <input id="cfg-adminPin" class="input" type="password" placeholder="Deixe em branco para manter o atual" autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary btn-lg">Salvar Configurações</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ABA 2: Modo Online / Offline -->
+      <div id="tab-network" class="tab-panel">
+        <div class="card" style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <h2 class="card-title">Modo Híbrido: Offline (Wi-Fi Local) + Online (URL Pública)</h2>
+            <p class="card-desc">
+              Defina qual endereço será embutido nos QR Codes da Tela Ao Vivo e compartilhamentos. O aplicativo nunca depende de CDNs externas.
+            </p>
+          </div>
+
+          <div class="mode-selector">
+            <div id="mode-card-offline" class="mode-option selected" data-mode="offline">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <strong>Modo Offline (Wi-Fi Local)</strong>
+                <span class="pill pill-offline">Sem Internet</span>
+              </div>
+              <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
+                Usa o IP local detectado automaticamente na rede Wi-Fi do evento. 100% funcional sem internet.
+              </p>
+            </div>
+
+            <div id="mode-card-online" class="mode-option" data-mode="online">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <strong>Modo Online (URL Pública)</strong>
+                <span class="pill pill-online">Internet / Túnel</span>
+              </div>
+              <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
+                Usa seu domínio público, Cloudflare Tunnel ou ngrok para que convidados baixem pelo 4G/5G.
+              </p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfg-localIp">Interface / IP Local Detectado Automaticamente</label>
+              <select id="cfg-localIp" class="select"></select>
+              <span class="field-hint">Conecte a câmera, o telão e os celulares na mesma rede Wi-Fi.</span>
+            </div>
+            <div class="field">
+              <label for="cfg-publicUrl">URL Pública (para Modo Online)</label>
+              <input id="cfg-publicUrl" class="input" type="url" placeholder="https://fotos.nyxcipher.com">
+              <span class="field-hint">Ex.: https://seu-evento.trycloudflare.com ou domínio próprio.</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button id="btn-save-network" type="button" class="btn btn-primary btn-lg">Aplicar Modo de Rede</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle); padding-top:20px;">
+            <h3 style="margin:0 0 14px; font-size:1rem;">QR Codes de Acesso Rápido (URL Ativa)</h3>
+            <div class="hub-grid" id="admin-qr-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: Gestão de Fotos -->
+      <div id="tab-photos" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 class="card-title" style="margin:0;">Gestão de Fotos do Evento</h2>
+              <p class="card-desc" style="margin:4px 0 0;">Envie fotos manualmente, visualize estatísticas ou remova fotos indesejadas.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <label class="btn btn-primary btn-sm" for="admin-upload-input">+ Enviar Foto Manual</label>
+              <input id="admin-upload-input" type="file" accept="image/*" multiple style="display:none;">
+              <button id="btn-clear-photos" class="btn btn-danger btn-sm">Limpar Todas</button>
+            </div>
+          </div>
+
+          <div id="admin-photos-empty" style="display:none; text-align:center; padding:32px; color:var(--text-secondary);">
+            Nenhuma foto cadastrada neste evento.
+          </div>
+          <div id="admin-photos-grid" class="gallery-grid"></div>
+        </div>
+      </div>
+
+      <!-- ABA 4: WhatsApps & CSV -->
+      <div id="tab-leads" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <h2 class="card-title" style="margin:0;">Contatos Coletados (Nome + WhatsApp)</h2>
+              <p class="card-desc" style="margin:4px 0 0;">Todos os convidados que liberaram o download das fotos aparecem aqui em tempo real.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="leads-search" class="input" type="search" placeholder="Filtrar por nome ou número..." style="width:240px; padding:8px 12px;">
+              <button id="btn-export-csv" class="btn btn-success">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>WhatsApp</th>
+                  <th>Foto</th>
+                  <th>Data / Hora</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nyx-footer">
+    <strong>FlashDrop</strong> • <strong>FOCCO</strong> • Painel Administrativo • Desenvolvido por <strong>NyxCipher Technology</strong>
+  </footer>
+
+  <script src="/js/qrcode.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

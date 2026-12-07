@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashDrop — Baixar Foto | FOCCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="nyx-header"></header>
+
+  <main class="container">
+    <div style="margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <a href="/gallery" class="btn btn-sm btn-ghost">&larr; Voltar para a Galeria</a>
+      <span id="photo-event-badge" class="pill">NyxCipher Technology</span>
+    </div>
+
+    <div id="photo-not-found" class="card" style="display:none; text-align:center; padding:48px 24px;">
+      <h2 class="card-title">Foto não encontrada</h2>
+      <p class="card-desc">Esta foto pode ter sido removida pelo administrador do evento.</p>
+      <a href="/gallery" class="btn btn-primary">Ir para a Galeria</a>
+    </div>
+
+    <div id="photo-content" class="photo-page-grid" style="display:none;">
+      <section class="photo-preview-card">
+        <img id="photo-img" alt="Foto do evento em alta resolução">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; font-size:0.84rem; color:var(--text-secondary);">
+          <span id="photo-source"></span>
+          <span id="photo-date"></span>
+        </div>
+      </section>
+
+      <aside class="card">
+        <span class="pill pill-offline" style="margin-bottom:12px;">Download em Alta Resolução</span>
+        <h1 style="margin:0 0 8px; font-size:1.5rem;">Baixe sua foto agora</h1>
+        <p id="lead-intro" class="card-desc">
+          Informe seu <strong>Nome</strong> e <strong>WhatsApp</strong> para liberar o download imediato desta foto.
+        </p>
+
+        <form id="lead-form" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="field">
+            <label for="lead-name">Seu Nome</label>
+            <input id="lead-name" class="input" type="text" placeholder="Ex.: Maria Silva" required autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="lead-whatsapp">Seu WhatsApp (com DDD)</label>
+            <input id="lead-whatsapp" class="input" type="tel" placeholder="(11) 99999-9999" required autocomplete="tel">
+            <span class="field-hint">Usado apenas para registro do evento FOCCO.</span>
+          </div>
+
+          <div id="lead-error" style="display:none; color:#fda4af; font-size:0.86rem; font-weight:600;"></div>
+
+          <button id="btn-unlock" type="submit" class="btn btn-primary btn-lg">
+            Liberar Download
+          </button>
+        </form>
+
+        <div id="download-unlocked" style="display:none; flex-direction:column; gap:14px; margin-top:8px;">
+          <div style="padding:14px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); color:#6ee7b7; font-size:0.9rem; font-weight:600;">
+            Download liberado com sucesso!
+          </div>
+          <a id="btn-download-file" href="#" class="btn btn-success btn-lg" download>
+            Baixar Foto em Alta Resolução
+          </a>
+          <a href="/gallery" class="btn btn-ghost">Ver todas as fotos do evento</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="nyx-footer">
+    <strong>FlashDrop</strong> • <strong>FOCCO</strong> • Desenvolvido por <strong>NyxCipher Technology</strong>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/photo.js"></script>
+</body>
+</html>

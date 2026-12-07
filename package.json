@@ -1,0 +1,25 @@
+{
+  "name": "nyxcipher-flashdrop",
+  "version": "1.0.0",
+  "description": "NyxCipher Technology — Web App de Fotos em Tempo Real com Captura Dupla e Modo Híbrido Online/Offline",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "sync": "node sync-hotfolder.js"
+  },
+  "keywords": [
+    "nyxcipher",
+    "photo-booth",
+    "hot-folder",
+    "real-time",
+    "offline-first",
+    "qr-code",
+    "events"
+  ],
+  "author": "NyxCipher Technology",
+  "license": "MIT"
+}

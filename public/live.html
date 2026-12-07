@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashDrop Ao Vivo — Natal dos Sonhos 2026 | FOCCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="live-body">
+  <header class="live-topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a class="nyx-brand" href="/" title="FlashDrop — FOCCO">
+        <img class="focco-logo-live" src="/img/focco-logo.jpg" alt="FOCCO — Formação de Células Cooperativas">
+        <span class="nyx-brand-text" style="border-left:1px solid var(--border-subtle); padding-left:12px;">
+          <span class="nyx-brand-name">FlashDrop</span>
+          <span class="nyx-brand-sub">NyxCipher Tech</span>
+        </span>
+      </a>
+      <div style="border-left:1px solid var(--border-subtle); padding-left:16px;">
+        <div id="live-event-name" style="font-weight:700; font-size:1.05rem;">Natal dos Sonhos 2026 - UNEMAT ODS COMUNIDADE</div>
+        <div id="live-event-sub" style="font-size:0.78rem; color:var(--text-secondary);">Cobertura Fotográfica em Tempo Real</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="live-sse-pill" class="pill pill-live"><span class="dot dot-pulse"></span> AO VIVO</span>
+      <span id="live-mode-pill" class="pill pill-offline">WI-FI LOCAL</span>
+      <span id="live-counter" class="pill">0 FOTOS</span>
+      <button id="btn-fullscreen" class="btn btn-sm btn-ghost" title="Tela Cheia">Tela Cheia</button>
+    </div>
+  </header>
+
+  <main class="live-stage">
+    <section class="live-photo-wrap">
+      <div id="live-photo-bg" class="live-photo-bg"></div>
+      <div id="live-empty" class="live-empty">
+        <div style="font-size:1.4rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;">
+          Aguardando a primeira foto...
+        </div>
+        <p style="max-width:440px; margin:0 auto 18px;">
+          Envie uma foto pela câmera profissional (<strong>Hot Folder</strong>) ou acesse <strong>/capture</strong> pelo celular/tablet para exibir aqui instantaneamente.
+        </p>
+        <div style="display:flex; justify-content:center; gap:10px;">
+          <a href="/capture" class="btn btn-primary">Abrir Captura</a>
+          <a href="/admin" class="btn">Painel Admin</a>
+        </div>
+      </div>
+      <img id="live-photo-img" class="live-photo-img" alt="Foto do evento ao vivo" style="display:none;">
+      <div id="live-photo-overlay" class="live-photo-overlay" style="display:none;">
+        <span id="live-photo-source" style="color:var(--accent-cyan); font-weight:700;"></span>
+        <span style="opacity:0.4;">•</span>
+        <span id="live-photo-time"></span>
+      </div>
+    </section>
+
+    <aside class="live-sidebar">
+      <div class="live-qr-section">
+        <span class="pill pill-offline" id="live-qr-tag">Baixe esta foto</span>
+        <h2 id="live-qr-title">Escaneie o QR Code</h2>
+        <p id="live-qr-desc">Aponte a câmera do seu celular para baixar esta foto em alta resolução.</p>
+        <div class="qr-frame live-qr-box" id="live-qr-box"></div>
+        <div id="live-qr-url" class="live-url-chip">Aguardando foto...</div>
+      </div>
+
+      <div style="border-top:1px solid var(--border-subtle); padding-top:14px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+          <span>Galeria completa</span>
+          <a href="/gallery" style="color:var(--accent-cyan); font-weight:600;">/gallery</a>
+        </div>
+        <div style="font-size:0.72rem; color:var(--text-muted); text-align:center; letter-spacing:0.08em; text-transform:uppercase;">
+          Powered by NyxCipher Technology
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="live-filmstrip" id="live-filmstrip"></section>
+
+  <script src="/js/qrcode.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/live.js"></script>
+</body>
+</html>

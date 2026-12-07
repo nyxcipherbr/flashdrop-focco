@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashDrop Captura — FOCCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="nyx-header"></header>
+
+  <main class="container">
+    <div class="capture-layout">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0; font-size:1.6rem;">Captura <span class="gradient-text">Mobile / Webcam</span></h1>
+          <p id="cap-event-subtitle" style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;">
+            Cada foto vai instantaneamente para a Tela Ao Vivo (/live) e Galeria (/gallery).
+          </p>
+        </div>
+        <span id="cap-status-pill" class="pill pill-live"><span class="dot dot-pulse"></span> Pronto</span>
+      </div>
+
+      <section class="card" style="padding:18px;">
+        <div class="camera-viewport">
+          <video id="cap-video" autoplay playsinline muted style="display:none;"></video>
+          <img id="cap-preview" alt="Pré-visualização da foto" style="display:none;">
+          <div id="cap-placeholder" style="text-align:center; padding:24px; color:var(--text-secondary);">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;">
+              Escolha como capturar
+            </div>
+            <p style="margin:0 0 18px; font-size:0.9rem;">
+              Ative a câmera ao vivo (webcam/celular) ou use a câmera nativa do aparelho (funciona 100% em Wi-Fi local sem HTTPS).
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button id="btn-start-camera" class="btn btn-primary">Ativar Câmera Ao Vivo</button>
+              <label class="btn" for="input-native-camera">Câmera Nativa / Galeria</label>
+            </div>
+          </div>
+          <div id="cap-countdown" class="camera-countdown">3</div>
+          <div id="cap-flash" class="camera-flash"></div>
+        </div>
+
+        <input id="input-native-camera" type="file" accept="image/*" capture="environment" style="display:none;">
+        <canvas id="cap-canvas" style="display:none;"></canvas>
+
+        <!-- Controles durante câmera ao vivo -->
+        <div id="controls-live" class="camera-controls" style="margin-top:18px; display:none;">
+          <button id="btn-flip-camera" class="btn btn-ghost">Trocar Câmera</button>
+          <button id="btn-timer-toggle" class="btn btn-ghost">Timer: 3s</button>
+          <button id="btn-shutter" class="shutter-btn" title="Tirar Foto" aria-label="Tirar Foto"></button>
+          <label class="btn btn-ghost" for="input-native-camera">Arquivo</label>
+        </div>
+
+        <!-- Controles durante pré-visualização -->
+        <div id="controls-preview" class="camera-controls" style="margin-top:18px; display:none;">
+          <button id="btn-retake" class="btn btn-ghost">Tirar Outra</button>
+          <button id="btn-upload" class="btn btn-primary btn-lg">Enviar para o Telão Ao Vivo</button>
+        </div>
+      </section>
+
+      <!-- Resultado da última foto enviada -->
+      <section id="cap-result" class="card" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <span class="pill pill-live" style="margin-bottom:10px;">Foto publicada ao vivo!</span>
+            <h2 class="card-title">QR Code da Foto Capturada</h2>
+            <p class="card-desc">O convidado já pode escanear este QR Code ou o telão para baixar a foto.</p>
+            <div id="cap-result-url" class="live-url-chip" style="margin-bottom:14px;"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="cap-result-link" href="#" class="btn btn-primary btn-sm">Abrir Página de Download</a>
+              <button id="btn-new-photo" class="btn btn-sm">Nova Captura</button>
+            </div>
+          </div>
+          <div class="qr-frame" style="width:160px; height:160px;" id="cap-result-qr"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="nyx-footer">
+    <strong>FlashDrop</strong> • <strong>FOCCO</strong> • Desenvolvido por <strong>NyxCipher Technology</strong>
+  </footer>
+
+  <script src="/js/qrcode.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/capture.js"></script>
+</body>
+</html>
