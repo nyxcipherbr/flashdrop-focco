@@ -968,12 +968,38 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .nyx-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
     padding: 12px 14px;
+  }
+  .nyx-brand {
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .focco-logo-header {
+    height: 34px;
+  }
+  .nyx-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+  .nyx-nav-link {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
   .nyx-brand-sub {
     display: none;
+  }
+  .live-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
   }
   .mode-selector {
     grid-template-columns: 1fr;
