@@ -356,6 +356,7 @@
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
     let uploaded = 0;
+    let lastError = '';
     for (const file of files) {
       const dataUrl = await new Promise((resolve) => {
         const r = new FileReader();
@@ -368,10 +369,19 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imageData: dataUrl, originalName: file.name, source: 'admin' })
       });
-      if (res.ok) uploaded++;
+      if (res.ok) {
+        uploaded++;
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        lastError = errData.error || `Erro HTTP ${res.status}`;
+      }
     }
     e.target.value = '';
-    NyxApp.showToast(`${uploaded} foto(s) enviada(s) para o evento!`);
+    if (uploaded > 0) {
+      NyxApp.showToast(`${uploaded} foto(s) enviada(s) para o evento!`);
+    } else {
+      NyxApp.showToast(lastError || 'Falha ao enviar foto.', 4500);
+    }
     loadDashboard();
   });
 
